@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+
+<div class="container w-50 text-center mt-4" >
+
+    <h1 class="p-4">Employee Details</h1>
+
+<ul class="list-group">
+  <li class="list-group-item">Emp ID : {{employee.empid}}</li>
+  <li class="list-group-item">Name : {{employee.name}}</li>
+    <li class="list-group-item">Dept Name : {{employee.deptname}}</li>
+    <li class="list-group-item">Salary : {{employee.salary}}</li>
+    <li class="list-group-item">Image: <img src="{{employee.image.url}}" height="100px" width="100px"></li>
+
+</ul>
+
+<a  href="{% url 'delete' employee.id %}" class="btn btn-danger mt-2 me-2">DELETE</a>
+<a href="{% url 'edit' employee.id %}" class="btn btn-warning mt-2 ms-2">EDIT</a>
+
+    </div>
+{% endblock %}
